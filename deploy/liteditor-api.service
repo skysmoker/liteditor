@@ -1,0 +1,20 @@
+[Unit]
+Description=Liteditor lead API (приём заявок с сайта)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/liteditor/api
+# Секреты (токен бота и chat_id) держим в отдельном файле, не в репозитории
+EnvironmentFile=-/var/www/liteditor/api/.env
+ExecStart=/usr/bin/node /var/www/liteditor/api/lead.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

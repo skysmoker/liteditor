@@ -1,4 +1,5 @@
 ﻿node_modules/
 api/data/
+api/.env
 *.log
 .DS_Store
