@@ -12,8 +12,9 @@
   <meta name="geo.region" content="RU">
   <meta name="yandex" content="index, follow">
   <link rel="canonical" href="http://195.170.163.170/liteditor/contacts.html">
-  <link rel="icon" href="img/favicon.jpg">
-  <link rel="apple-touch-icon" href="img/favicon.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Контакты — связаться с литературным редактором">
@@ -73,27 +74,6 @@
         
 <p class="page-lead">Напишите о вашей рукописи и задаче — отвечу и предложу формат работы.</p>
 <!--BODY-->
-<section class="section contact">
-  <div class="wrap contact-grid">
-    <div class="contact-copy">
-      <h2>Не откладывайте исполнение своей мечты</h2>
-      <p>Быстрее всего написать в Telegram. Можно также отправить заявку через форму — я свяжусь с вами.</p>
-      <div class="contact-links">
-        <a class="btn btn-accent" href="https://t.me/liteditor" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn btn-ghost" href="https://wa.me/79689362172" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-      <p class="contact-handle">@liteditor · «Ваш надёжный проводник в мире книг»</p>
-    </div>
-    <form class="contact-form" id="contact-form" novalidate>
-      <div class="field"><label for="name">Как к вам обращаться</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="contact">Telegram, e-mail или телефон</label><input id="contact" name="contact" type="text" autocomplete="email" required></div>
-      <div class="field"><label for="message">О рукописи и задаче</label><textarea id="message" name="message" rows="4" placeholder="Жанр, объём, что нужно сделать"></textarea></div>
-      <button class="btn btn-accent btn-block" type="submit">Отправить заявку</button>
-      <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
-
       </div>
     </section>
     
@@ -109,11 +89,13 @@
       <p class="contact-handle">@liteditor · «Ваш надёжный проводник в мире книг»</p>
     </div>
     <form class="contact-form" id="contact-form" novalidate>
+      <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><label for="name">Как к вам обращаться</label><input id="name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="contact">Telegram, e-mail или телефон</label><input id="contact" name="contact" type="text" autocomplete="email" required></div>
       <div class="field"><label for="message">О рукописи и задаче</label><textarea id="message" name="message" rows="4" placeholder="Жанр, объём, что нужно сделать"></textarea></div>
       <button class="btn btn-accent btn-block" type="submit">Отправить заявку</button>
       <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+      <p class="form-consent">Отправляя форму, вы соглашаетесь на обработку персональных данных в соответствии с <a href="privacy.html">политикой конфиденциальности</a>.</p>
     </form>
   </div>
 </section>
@@ -133,6 +115,8 @@
         <a href="contacts.html">Контакты</a>
         <a href="https://t.me/liteditor" target="_blank" rel="noopener">Telegram</a>
         <a href="https://wa.me/79689362172" target="_blank" rel="noopener">WhatsApp</a>
+      
+        <a href="privacy.html">Политика конфиденциальности</a>
       </nav>
     </div>
     <div class="wrap footer-bottom">

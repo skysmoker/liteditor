@@ -243,6 +243,12 @@ ul.books.books-preview.is-expanded { grid-template-columns: repeat(6, 1fr); gap:
 .form-note { margin: .8rem 0 0; font-size: .88rem; min-height: 1.2em; }
 .form-note.ok { color: var(--green); font-weight: 600; }
 .form-note.err { color: #b23b2e; font-weight: 600; }
+.form-note a { color: inherit; text-decoration: underline; }
+/* honeypot: поле-ловушка для ботов, человеку не видно */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-consent { margin: .7rem 0 0; font-size: .78rem; line-height: 1.5; opacity: .75; }
+.form-consent a { color: inherit; text-decoration: underline; }
+
 
 /* Footer */
 .site-footer { background: #20130c; color: rgba(251,248,242,.7); padding: 2.5rem 0 1.5rem; }

@@ -106,21 +106,43 @@ document.querySelectorAll("[data-service]").forEach((btn) => {
 const form = document.getElementById("contact-form");
 const note = document.getElementById("form-note");
 if (form) {
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = form.name.value.trim();
     const contact = form.contact.value.trim();
+    const message = form.message.value.trim();
     if (!name || !contact) {
       note.textContent = "Пожалуйста, заполните имя и контакт.";
       note.className = "form-note err";
       return;
     }
-    note.textContent = "Спасибо! Чтобы ответ был быстрее — напишите нам в Telegram @liteditor.";
-    note.className = "form-note ok";
-    const text = encodeURIComponent(
-      `Здравствуйте! Меня зовут ${name}. ${form.message.value.trim()}\nКонтакт: ${contact}`
-    );
-    window.open(`https://t.me/liteditor?text=${text}`, "_blank", "noopener");
-    form.reset();
+
+    const btn = form.querySelector('button[type="submit"]');
+    const label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Отправляем…"; }
+    note.textContent = "";
+    note.className = "form-note";
+
+    try {
+      const res = await fetch("api/lead", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name, contact, message, company: form.company ? form.company.value : "" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok !== true) throw new Error(data.error || "Ошибка отправки");
+      note.textContent = "Спасибо! Заявка получена — отвечу в течение рабочего дня.";
+      note.className = "form-note ok";
+      form.reset();
+    } catch (err) {
+      // заявка не ушла — предлагаем прямой канал, но не благодарим ложно
+      note.innerHTML =
+        "Не удалось отправить заявку. Напишите напрямую в " +
+        '<a href="https://t.me/liteditor" target="_blank" rel="noopener">Telegram</a> ' +
+        "или попробуйте ещё раз.";
+      note.className = "form-note err";
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+    }
   });
 }
