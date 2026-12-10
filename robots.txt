@@ -1,17 +1,35 @@
 User-agent: *
 Allow: /liteditor/
+Disallow: /liteditor/api/
+Disallow: /liteditor/tools/
+Disallow: /liteditor/deploy/
+Disallow: /liteditor/leads
+Disallow: /liteditor/leads.csv
 Disallow: /liteditor/nginx.conf
 Disallow: /liteditor/INSTALL.md
+Disallow: /liteditor/404.html
 
 User-agent: Yandex
 Allow: /liteditor/
+Disallow: /liteditor/api/
+Disallow: /liteditor/tools/
+Disallow: /liteditor/deploy/
+Disallow: /liteditor/leads
+Disallow: /liteditor/leads.csv
 Disallow: /liteditor/nginx.conf
 Disallow: /liteditor/INSTALL.md
+Disallow: /liteditor/404.html
 Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content
 
 User-agent: Googlebot
 Allow: /liteditor/
+Disallow: /liteditor/api/
+Disallow: /liteditor/tools/
+Disallow: /liteditor/deploy/
+Disallow: /liteditor/leads
+Disallow: /liteditor/leads.csv
 Disallow: /liteditor/nginx.conf
 Disallow: /liteditor/INSTALL.md
+Disallow: /liteditor/404.html
 
 Sitemap: http://195.170.163.170/liteditor/sitemap.xml
