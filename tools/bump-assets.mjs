@@ -10,7 +10,7 @@ const dir = process.argv[2] || '.';
 const assets = [
   'styles.css', 'main.js', 'data.js', 'fonts.css',
   'img/why-standards.svg', 'img/why-publisher.svg', 'img/why-individual.svg',
-  'img/hero.jpg', 'img/about.jpg',
+  'img/hero.jpg', 'img/about.webp',
 ];
 const hashOf = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(dir, f))).digest('hex').slice(0, 8);
 
