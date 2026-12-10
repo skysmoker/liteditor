@@ -175,9 +175,9 @@ a { color: var(--accent-dark); }
 .why-item h3 { margin-bottom: .5rem; }
 .more-link { margin-top: 1.8rem; text-align: center; }
 /* Главная: по умолчанию свёрнутый список — полные ряды, без обрыва строки */
-ul.books.books-preview { grid-template-columns: repeat(6, 1fr); gap: clamp(.6rem, 1.1vw, .95rem); }
+ul.books.books-preview { grid-template-columns: repeat(5, 1fr); gap: clamp(.6rem, 1.1vw, .95rem); }
 /* раскрытый список: все 30 книг, 6 × 5 — тоже полные ряды */
-ul.books.books-preview.is-expanded { grid-template-columns: repeat(6, 1fr); gap: clamp(.6rem, 1.1vw, .95rem); }
+ul.books.books-preview.is-expanded { grid-template-columns: repeat(5, 1fr); gap: clamp(.6rem, 1.1vw, .95rem); }
 .reviews-preview { grid-template-columns: repeat(3, 1fr); }   /* 6 отзывов = 3×2, без обрыва */
 .page-head { background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%); padding: clamp(2.2rem, 5vw, 3.6rem) 0 clamp(1.6rem, 3vw, 2.4rem); border-bottom: 1px solid var(--line); }
 .page-head .eyebrow a { color: var(--accent-dark); text-decoration: none; }
@@ -195,6 +195,9 @@ ul.books.books-preview.is-expanded { grid-template-columns: repeat(6, 1fr); gap:
 .projects { background: var(--paper); }
 .books { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: clamp(1rem, 2.5vw, 1.8rem); }
 .book { margin: 0; }
+/* У figure браузер по умолчанию ставит margin-inline: 40px. Из-за этого
+   обложка занимала 87px в ячейке шириной 167px — половина места пустовала. */
+.book-figure { margin: 0; }
 .book img {
   width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px;
   box-shadow: 0 14px 26px -16px rgba(43,27,18,.55); background: var(--paper-2);
@@ -212,7 +215,22 @@ ul.books.books-preview.is-expanded { grid-template-columns: repeat(6, 1fr); gap:
   margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 1.6rem; display: flex; flex-direction: column; gap: .8rem;
 }
-.review-quote { margin: 0; font-size: .97rem; color: var(--ink-soft); flex: 1; }
+/* Длинные отзывы обрезаны по высоте, полный текст раскрывается кнопкой.
+   Так карточки не растягиваются в пустые колонки из-за одной длинной цитаты. */
+.review-quote { margin: 0; font-size: .97rem; color: var(--ink-soft); flex: 1; position: relative; max-height: 13.6em; overflow: hidden; }
+.review.is-open .review-quote { max-height: none; }
+.review-quote::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3.2em;
+  background: linear-gradient(rgba(255, 255, 255, 0), var(--paper)); pointer-events: none;
+}
+.review.is-open .review-quote::after { display: none; }
+.review-more {
+  align-self: flex-start; margin: .1rem 0 0; padding: 0; border: 0; background: none;
+  font: inherit; font-size: .85rem; font-weight: 600; color: var(--accent-dark);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.review-more[hidden] { display: none; }
+.review-more:hover { color: var(--ink); }
 .review-quote p { margin: 0 0 .6rem; }
 .review-quote p:last-child { margin-bottom: 0; }
 .review-author { display: flex; align-items: center; gap: .8rem; padding-top: .8rem; border-top: 1px solid var(--line); }

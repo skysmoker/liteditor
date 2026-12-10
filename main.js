@@ -14,11 +14,31 @@ const bookHTML = ([src, author, title, pub]) => `
 const reviewHTML = ([src, name, role, paras]) => `
   <figure class="review">
     <blockquote class="review-quote">${paras.map((p) => `<p>${esc(p)}</p>`).join("")}</blockquote>
+    <button class="review-more" type="button" hidden>Читать полностью</button>
     <figcaption class="review-author">
       <img src="${src}" alt="" width="48" height="48" loading="lazy">
       <div><div class="review-name">${esc(name)}</div><div class="review-role">${esc(role)}</div></div>
     </figcaption>
   </figure>`;
+
+// Длинные цитаты обрезаны по высоте; кнопка появляется только если текст
+// реально не влез — короткие отзывы остаются без лишнего интерфейса.
+function setupReviewClamps() {
+  document.querySelectorAll(".review").forEach((card) => {
+    const quote = card.querySelector(".review-quote");
+    const btn = card.querySelector(".review-more");
+    if (!quote || !btn || btn.dataset.ready) return;
+    btn.dataset.ready = "1";
+    if (quote.scrollHeight - quote.clientHeight < 6) return;
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      const open = card.classList.toggle("is-open");
+      btn.textContent = open ? "Свернуть" : "Читать полностью";
+      btn.setAttribute("aria-expanded", String(open));
+      if (!open) card.scrollIntoView({ block: "nearest" });
+    });
+  });
+}
 
 function mount(id, items, render, limit) {
   const el = document.getElementById(id);
@@ -31,6 +51,7 @@ function mount(id, items, render, limit) {
 mount("books", BOOKS, bookHTML);
 mount("reviews-grid", REVIEWS, reviewHTML);
 mount("reviews-preview", REVIEWS, reviewHTML);
+setupReviewClamps();
 
 // Главная: по умолчанию свёрнуто (полные ряды), кнопка раскрывает все 30 книг
 (function setupBooksToggle() {
@@ -45,7 +66,7 @@ mount("reviews-preview", REVIEWS, reviewHTML);
     if (w <= 560) return 10;   // 2 колонки × 5 рядов
     if (w <= 860) return 12;   // 3 колонки × 4 ряда
     if (w <= 1024) return 15;  // 5 колонок × 3 ряда
-    return 12;                 // 6 колонок × 2 ряда
+    return 10;                 // 5 колонок × 2 ряда
   };
 
   const render = () => {
