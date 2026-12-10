@@ -121,8 +121,14 @@ const server = http.createServer(async (req, res) => {
   let body;
   try { body = JSON.parse(raw || '{}'); } catch { return json(res, 400, { ok: false, error: 'Некорректный запрос.' }); }
 
-  // honeypot: скрытое поле, которое заполняют только боты
-  if (clean(body.company, 200)) return json(res, 200, { ok: true });
+  // honeypot: скрытое поле, которое заполняют только боты.
+  // Имя поля нарочно бессмысленное (hp): если назвать его company или website,
+  // автозаполнение браузера подставит туда данные, и живая заявка будет молча
+  // отброшена как спам. Случай пишем в журнал, чтобы это было видно.
+  if (clean(body.hp, 200)) {
+    console.log('honeypot hit from', ip);
+    return json(res, 200, { ok: true });
+  }
 
   const lead = {
     name: clean(body.name, 120),

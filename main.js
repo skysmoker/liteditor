@@ -127,7 +127,7 @@ if (form) {
       const res = await fetch("api/lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, contact, message, company: form.company ? form.company.value : "" }),
+        body: JSON.stringify({ name, contact, message, hp: form.hp ? form.hp.value : "" }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok !== true) throw new Error(data.error || "Ошибка отправки");
