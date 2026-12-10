@@ -1,39 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Автор и редактор работают над рукописью вместе">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Авторская рукопись с пометками и та же рукопись после редактуры, соединённые стрелкой">
   <rect width="480" height="320" fill="#f3ece0"/>
-  <path d="M0 232h480v88H0z" fill="#e6d9c2"/>
-  <path d="M0 232h480" stroke="#d3c3a7" stroke-width="2"/>
-  <!-- общий лист рукописи на столе -->
-  <g transform="rotate(-2 240 250)">
-    <rect x="146" y="196" width="188" height="112" rx="3" fill="#fffdf8" stroke="#d9c9ae"/>
-    <g stroke="#c7b79c" stroke-width="2.5" stroke-linecap="round">
-      <path d="M168 222h130M168 240h146M168 258h112M168 276h134"/>
+  <g stroke="#c9b79a" stroke-width="1" opacity=".55">
+    <path d="M0 274h480M0 294h480"/>
+  </g>
+
+  <!-- рукопись автора: пометки, зачёркивания, загнутый угол -->
+  <g transform="rotate(-5 132 158)">
+    <path d="M56 46h150l26 26v190H56z" fill="#fffdf8" stroke="#d9c9ae"/>
+    <path d="M206 46v26h26" fill="#f7efdc" stroke="#d9c9ae"/>
+    <g stroke="#bfae93" stroke-width="3" stroke-linecap="round">
+      <path d="M78 92h120M78 112h134M78 132h96M78 152h128M78 172h108M78 192h122M78 212h86"/>
     </g>
-    <!-- советы редактора на полях -->
-    <g stroke="#b8862b" stroke-width="2" fill="none" stroke-linecap="round">
-      <path d="M304 238c7-5 12 2 7 7s-12 0-7-7z"/>
-      <path d="M318 264l5 5 5-5M323 258v11"/>
+    <!-- зачёркивания и вставки -->
+    <path d="M78 112h104" stroke="#8c7a5e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M78 172h90" stroke="#8c7a5e" stroke-width="2" stroke-linecap="round"/>
+    <g stroke="#b8862b" stroke-width="2" stroke-linecap="round" fill="none">
+      <path d="M188 106v-12M182 99l6-6 6 6"/>
+      <path d="M62 132c-7 6-11 11-13 17"/>
     </g>
+    <g fill="#b8862b" opacity=".8">
+      <circle cx="196" cy="146" r="2.6"/>
+      <circle cx="188" cy="204" r="2.6"/>
+    </g>
+    <!-- загнутый угол -->
+    <path d="M56 236c14-2 24-12 26-26" fill="none" stroke="#d9c9ae" stroke-width="2"/>
   </g>
-  <!-- левая рука автора (держит лист) -->
-  <g>
-    <path d="M40 300c0-26 18-42 44-42 22 0 36 12 40 30l-16 6c-4-12-12-18-24-18-14 0-24 8-26 24z" fill="#e7c9a4" stroke="#d3b389"/>
-    <path d="M120 262c14-6 28-6 40 0l-8 14c-9-4-17-4-26 0z" fill="#e7c9a4" stroke="#d3b389"/>
+
+  <!-- стрелка: от пометок к чистому тексту -->
+  <g stroke="#b8862b" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M222 176c18-16 38-16 56 0"/>
+    <path d="M270 168l10 8-12 6"/>
   </g>
-  <!-- правая рука редактора с ручкой -->
-  <g>
-    <path d="M440 300c0-26-18-42-44-42-22 0-36 12-40 30l16 6c4-12 12-18 24-18 14 0 24 8 26 24z" fill="#e7c9a4" stroke="#d3b389"/>
-    <path d="M360 262c-14-6-28-6-40 0l8 14c9-4 17-4 26 0z" fill="#e7c9a4" stroke="#d3b389"/>
+  <path d="M222 196c16 10 34 10 50 0" stroke="#b8862b" stroke-width="1.4" fill="none" opacity=".45" stroke-linecap="round"/>
+
+  <!-- рукопись после редактуры: ровный текст и закладка -->
+  <g transform="rotate(4 352 154)">
+    <rect x="286" y="48" width="176" height="216" rx="4" fill="#fffdf8" stroke="#d9c9ae"/>
+    <g stroke="#bfae93" stroke-width="3" stroke-linecap="round">
+      <path d="M310 96h132M310 118h140M310 140h124M310 162h136M310 184h118M310 206h128"/>
+    </g>
+    <g stroke="#2f5c46" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M310 230l6 6 11-12"/>
+    </g>
+    <path d="M330 230h108" stroke="#bfae93" stroke-width="3" stroke-linecap="round"/>
+    <!-- закладка -->
+    <path d="M420 48v64l-11-8-11 8V48z" fill="#b8862b" opacity=".8"/>
   </g>
-  <!-- ручка -->
-  <g transform="rotate(-42 330 232)">
-    <rect x="326" y="188" width="9" height="62" rx="2" fill="#2b1b12"/>
-    <path d="M326 250h9l-4.5 10z" fill="#b8862b"/>
+
+  <!-- перо, которым правили -->
+  <g transform="rotate(28 268 268)">
+    <path d="M250 288c10-24 26-38 44-44-4 18-16 32-34 42z" fill="#f7efdc" stroke="#c9a86a"/>
+    <path d="M250 288l16-14" stroke="#b8862b" stroke-width="2" stroke-linecap="round"/>
   </g>
-  <!-- чашка чая -->
-  <g>
-    <ellipse cx="88" cy="196" rx="22" ry="6" fill="#dccdb4"/>
-    <path d="M66 196h44v16a22 10 0 0 1-44 0z" fill="#f7efdc" stroke="#d9c9ae"/>
-    <path d="M110 200c8 0 8 12 0 12" fill="none" stroke="#d9c9ae" stroke-width="3"/>
-    <path d="M80 184c-3-6 3-8 0-14M92 184c-3-6 3-8 0-14" stroke="#cfbfa4" stroke-width="2" fill="none" stroke-linecap="round"/>
-  </g>
+
+  <circle cx="452" cy="286" r="3" fill="#b8862b" opacity=".5"/>
 </svg>
