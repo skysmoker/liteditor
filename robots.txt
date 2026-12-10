@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /liteditor/
+Disallow: /liteditor/nginx.conf
+Disallow: /liteditor/INSTALL.md
+
+User-agent: Yandex
+Allow: /liteditor/
+Disallow: /liteditor/nginx.conf
+Disallow: /liteditor/INSTALL.md
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content
+
+User-agent: Googlebot
+Allow: /liteditor/
+Disallow: /liteditor/nginx.conf
+Disallow: /liteditor/INSTALL.md
+
+Sitemap: http://195.170.163.170/liteditor/sitemap.xml

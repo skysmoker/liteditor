@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Автор и редактор работают над рукописью вместе">
+  <rect width="480" height="320" fill="#f3ece0"/>
+  <path d="M0 232h480v88H0z" fill="#e6d9c2"/>
+  <path d="M0 232h480" stroke="#d3c3a7" stroke-width="2"/>
+  <!-- общий лист рукописи на столе -->
+  <g transform="rotate(-2 240 250)">
+    <rect x="146" y="196" width="188" height="112" rx="3" fill="#fffdf8" stroke="#d9c9ae"/>
+    <g stroke="#c7b79c" stroke-width="2.5" stroke-linecap="round">
+      <path d="M168 222h130M168 240h146M168 258h112M168 276h134"/>
+    </g>
+    <!-- советы редактора на полях -->
+    <g stroke="#b8862b" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M304 238c7-5 12 2 7 7s-12 0-7-7z"/>
+      <path d="M318 264l5 5 5-5M323 258v11"/>
+    </g>
+  </g>
+  <!-- левая рука автора (держит лист) -->
+  <g>
+    <path d="M40 300c0-26 18-42 44-42 22 0 36 12 40 30l-16 6c-4-12-12-18-24-18-14 0-24 8-26 24z" fill="#e7c9a4" stroke="#d3b389"/>
+    <path d="M120 262c14-6 28-6 40 0l-8 14c-9-4-17-4-26 0z" fill="#e7c9a4" stroke="#d3b389"/>
+  </g>
+  <!-- правая рука редактора с ручкой -->
+  <g>
+    <path d="M440 300c0-26-18-42-44-42-22 0-36 12-40 30l16 6c4-12 12-18 24-18 14 0 24 8 26 24z" fill="#e7c9a4" stroke="#d3b389"/>
+    <path d="M360 262c-14-6-28-6-40 0l8 14c9-4 17-4 26 0z" fill="#e7c9a4" stroke="#d3b389"/>
+  </g>
+  <!-- ручка -->
+  <g transform="rotate(-42 330 232)">
+    <rect x="326" y="188" width="9" height="62" rx="2" fill="#2b1b12"/>
+    <path d="M326 250h9l-4.5 10z" fill="#b8862b"/>
+  </g>
+  <!-- чашка чая -->
+  <g>
+    <ellipse cx="88" cy="196" rx="22" ry="6" fill="#dccdb4"/>
+    <path d="M66 196h44v16a22 10 0 0 1-44 0z" fill="#f7efdc" stroke="#d9c9ae"/>
+    <path d="M110 200c8 0 8 12 0 12" fill="none" stroke="#d9c9ae" stroke-width="3"/>
+    <path d="M80 184c-3-6 3-8 0-14M92 184c-3-6 3-8 0-14" stroke="#cfbfa4" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
